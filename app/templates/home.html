@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Accueil — JESUS SAUVE{% endblock %}
+
+{% block content %}
+  <h2>Bienvenue sur JESUS SAUVE</h2>
+  <p>Choisis une section :</p>
+  <ul>
+    <li><a href="{% url 'messages_list' %}">Messages</a></li>
+    <li><a href="{% url 'miracles_list' %}">Miracles</a></li>
+    <li><a href="{% url 'bonus_list' %}">Bonus</a></li>
+  </ul>
+{% endblock %}

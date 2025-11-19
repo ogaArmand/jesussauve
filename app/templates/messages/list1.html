@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block page_title %}
+{% blocktrans with count=items %}
+10 {{ count }}s de Dieu
+{% endblocktrans %}
+{% endblock %}
+
+{% block content %}
+<!-- Carousel plein écran -->
+<div class="carousel" id="carousel">
+  {% for img in itemdetail %}
+    <div class="carousel-item{% if forloop.first %} active{% endif %}">
+      <img src="{{ img.image.url }}" alt="{% blocktrans %}{{ img.libelle }}{% endblocktrans %}">
+    </div>
+  {% endfor %}
+  <!-- flèches manuelles -->
+  <button class="carousel-prev" aria-label="{% trans 'Previous' %}">&#10094;</button>
+  <button class="carousel-next" aria-label="{% trans 'Next' %}">&#10095;</button>
+</div>
+
+<h2 style="margin:8px 0 14px">
+  {% blocktrans %}{{ items.description }}{% endblocktrans %}
+</h2>
+
+<button class="">
+  {% blocktrans with count=items %}
+  10 {{ count }}s de Dieu
+  {% endblocktrans %}
+</button>
+
+<ul class="list" aria-live="polite">
+  {% for item in itemdetail %}
+    <li class="item">
+      <a class="thumb" href="#" title="{% trans 'Enlarge' %}" onclick="return false;">
+        {% if item.icone.url %}
+          <img class="js-enlarge" data-src="{{ item.icone.url }}" src="{{ item.icone.url }}" 
+               alt="{% blocktrans %}{{ item.libelle }}{% endblocktrans %}" loading="lazy">
+        {% endif %}
+      </a>
+
+      <div class="content">
+        <p>
+          <a href="{% url 'messages_detail' item.id %}" style="color:inherit;text-decoration:none;">
+            <strong style="font-size: 20px;">{% blocktrans %}{{ item.theme }}{% endblocktrans %}</strong>
+          </a>
+        </p>
+        <p>
+          <a href="{% url 'messages_detail' item.id %}" style="color:{{ item.couleur }};text-decoration:none;">
+            {% blocktrans %}{{ item.nombre_verset }}{% endblocktrans %}
+          </a>
+        </p>
+        <p>
+          <a href="{% url 'messages_detail' item.id %}" style="color:inherit;text-decoration:none;">
+            {% blocktrans %}{{ item.description|truncatechars:160 }}{% endblocktrans %}
+          </a>
+        </p>
+      </div>
+    </li>
+  {% empty %}
+    <li class="item">
+      <p>{% trans "No messages available." %}</p>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

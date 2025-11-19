@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}
+  <span class="title-text">10 {{ items.title|default:"messages" }} de Dieu</span>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 id="page-theme">{{ items.theme }}</h1>
+  <p id="page-description">{{ items.description }}</p>
+</div>
+
+<!-- Carousel -->
+<div class="carousel" id="carousel">
+  {% for img in itemdetail %}
+    <div class="carousel-item{% if forloop.first %} active{% endif %}">
+      <img src="{{ img.image.url }}" alt="{{ img.libelle }}">
+    </div>
+  {% endfor %}
+  <button class="carousel-prev" aria-label="Précédent">&#10094;</button>
+  <button class="carousel-next" aria-label="Suivant">&#10095;</button>
+</div>
+
+<button class="action-btn">10 {{ items.title|default:"messages" }} de Dieu</button>
+
+<ul class="list" aria-live="polite">
+  {% for item in itemdetail %}
+    <li class="item" data-item-id="{{ item.id }}">
+      <a class="thumb" href="#" title="Agrandir" onclick="return false;">
+        {% if item.icone.url %}
+          <img class="js-enlarge formimg" data-src="{{ item.icone.url }}" src="{{ item.icone.url }}" alt="{{ item.libelle }}" loading="lazy">
+        {% endif %}
+      </a>
+
+      <div class="content">
+        <p>
+          <a href="{% url 'messages_detail' item.id %}" style="color:inherit;text-decoration:none;">
+            <strong class="item-theme" data-field="theme">{{ item.theme }}</strong>
+          </a>
+        </p>
+        
+          <input type="text" name="device_id" value="{{device_id}}">
+  
+        <p>
+
+          <a href="{% url 'messages_detail' item.id %}" style="color:{{ item.couleur }};text-decoration:none;">
+            <span class="item-verse" data-field="nombre_verset">{{ item.nombre_verset }}</span>
+          </a>
+        </p>
+
+        <p>
+          <a href="{% url 'messages_detail' item.id %}" style="color:inherit;text-decoration:none;">
+            <span class="item-desc" data-field="description">{{ item.description|truncatechars:160 }}</span>
+          </a>
+        </p>
+      </div>
+    </li>
+  {% empty %}
+    <li class="item"><p>Aucun message disponible.</p></li>
+  {% endfor %}
+</ul>
+
+{# injecte la liste d'ids pour le JS (utile si tu veux éviter querySelectorAll) #}
+<script>
+  window.ITEM_IDS = [{% for it in itemdetail %}{{ it.id }}{% if not forloop.last %}, {% endif %}{% endfor %}];
+</script>
+
+
+{% endblock %}

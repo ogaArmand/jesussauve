@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ contentitemdetail_instance.theme }} — Message{% endblock %}
+
+{% block header %}
+<div class="detail-header">
+    <a href="javascript:history.back()" class="back-btn">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 6l-6 6 6 6"/>
+        </svg>
+    </a>
+
+   
+        {% if language != "fr" %}
+          <p>{{ contentitemdetail_instance.theme_deepl }}</p>
+        {% else %}
+         <p>{{ contentitemdetail_instance.theme }}</p>
+        {% endif %}
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="verset-slider">
+  {% for v in items %}
+  <section class="verset-slide" data-index="{{ forloop.counter0 }}">
+
+    <div class="verset-bg" style="background-image:url('{% static "images/cadre.jpg" %}');"></div>
+
+    <div class="verset-panel">
+
+     
+
+              {% if language != "fr" %}
+              <button class="share-btn" type="button"
+                  data-title="{{ v.titre_deepl|escapejs }}"
+                  data-text="{{ v.commentaire_deepl|escapejs }}"
+                  data-passage="{{ v.passage_deepl|escapejs }}"
+                  data-ref="{{ v.reference_deepl|escapejs }}">
+                  {% else %}
+                <button class="share-btn" type="button"
+                    data-title="{{ v.titre|escapejs }}"
+                    data-text="{{ v.commentaire|escapejs }}"
+                    data-passage="{{ v.passage|escapejs }}"
+                    data-ref="{{ v.reference|escapejs }}">
+              {% endif %}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"
+                stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 6l-4-4-4 4"
+                stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 2v13"
+                stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+{% if v.estthese %}
+<div class="vp-number">-{{ forloop.counter }}-</div>
+  {% else %}
+<div class="vp-number" style="color: {{ v.couleur }};">-{{ forloop.counter }}-</div>
+{% endif %}
+
+      <header class="vp-header">
+        
+        {% if language != "fr" %}
+          <div class="vp-title">{{ v.titre_deepl }}</div>
+          {% else %}
+          <div class="vp-title">{{ v.titre }}</div>
+        {% endif %}
+        
+      </header>
+
+<p></p>
+      <div class="vp-body">
+        
+         {% if language != "fr" %}
+        <p class="vp-lead"><em>{{ v.commentaire_deepl }}</em></p>
+         {% else %}
+         <p class="vp-lead"><em>{{ v.commentaire }}</em></p>
+         {% endif %}
+    <div class="vp-quote">
+        
+      {% if language != "fr" %}
+        <p> <strong style="color: brown;">«</strong>{{ v.passage_deepl }}<strong style="color: brown;">»</strong></p>
+        <small class="vp-ref">{{ v.reference_deepl }}</small>
+        {% else %}
+        <p> <strong style="color: brown;">«</strong>{{ v.passage }}<strong style="color: brown;">»</strong></p>
+        <small class="vp-ref">{{ v.reference }}</small>
+         {% endif %}
+      </div>
+      </div>
+
+  
+
+      <div class="vp-actions">
+        <img src="{% static 'img/indicator.png' %}" alt="" class="vp-indicator">
+      </div>
+
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+{% block footer %}{% endblock %}
+{% endblock %}

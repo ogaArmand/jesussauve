@@ -1,0 +1,85 @@
+{% load static %}
+{% load i18n %}
+
+<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE|default:'fr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}{% trans "JESUS SAUVE" %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% trans "Application JESUS SAUVE" %}{% endblock %}">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="js-enabled">
+{% block header %}
+<header class="site-header" role="banner">
+  <div class="site-header-inner container">
+    <button id="menuBtn" class="hamburger"
+            aria-controls="siteNav"
+            aria-expanded="false"
+            aria-label="{% trans 'Open menu' %}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/>
+      </svg>
+    </button>
+
+    <div class="page-title" aria-live="polite">
+      {% block page_title %}
+        <span class="title-text">{% trans "JESUS SAUVE" %}</span>
+      {% endblock %}
+    </div>
+
+    <a class="logo-link" href="{% url 'messages_list' %}" aria-label="{% trans 'Home' %}">
+      <img src="{% static 'img/share-icon-free.png' %}" alt="{% trans 'Logo JESUS SAUVE' %}" class="logo">
+    </a>
+  </div>
+
+  {# Off-canvas nav & backdrop #}
+  <nav id="siteNav" class="site-nav" aria-hidden="true" aria-label="{% trans 'Main menu' %}">
+    <button id="navClose" class="nav-close" aria-label="{% trans 'Close menu' %}">✕</button>
+    <ul class="nav-list">
+      <li><a href="{% url 'messages_list' %}">{% trans "Messages" %}</a></li>
+      <li><a href="{% url 'miracles_list' %}">{% trans "Miracles" %}</a></li>
+      <li><a href="{% url 'bonus_list' %}">{% trans "Bonus" %}</a></li>
+      <li><a href="{% url 'contact-create' %}">{% trans "Contactez nous" %}</a></li>
+    </ul>
+  </nav>
+
+  <div id="navBackdrop" class="nav-backdrop" tabindex="-1" aria-hidden="true"></div>
+</header>
+{% endblock header %}
+
+
+  {# ===== MAIN ===== #}
+  <main class="container" role="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {# ===== FOOTER ===== #}
+{% block footer %}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <small class="muted">© {{ now|date:"Y" }} {% trans "JESUS SAUVE" %}</small>
+    <a class="share-link" href="mailto:contact@example.com">{% trans "Contactez nous" %}</a>
+  </div>
+</footer>
+{% endblock footer %}
+
+  {# ===== IMAGE MODAL (réutilisable) ===== #}
+  <div id="imgModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button id="modalClose" class="modal-close" aria-label="{% trans 'Close view' %}">✕</button>
+    <img id="modalImg" alt="">
+    <figcaption id="modalCaption" class="sr-only" aria-hidden="true"></figcaption>
+  </div>
+
+  <!-- JS principal -->
+  <script src="{% static 'js/site.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

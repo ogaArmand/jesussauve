@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ item.libelle }} — Bonus{% endblock %}
+{% block content %}
+<article>
+  <div>
+    <img class="js-enlarge" data-src="{{ item.image.url }}" src="{{ item.image.url }}" alt="{{ item.libelle }}" loading="lazy" style="width:100%;border-radius:8px;object-fit:cover;">
+    <h1>{{ item.libelle }}</h1>
+    <p style="color:var(--muted)">{{ item.description }}</p>
+  </div>
+
+  <section style="margin-top:18px;">
+    <h3>Plus d'infos</h3>
+    <p>{# contenu additionnel si nécessaire #}</p>
+  </section>
+</article>
+{% endblock %}

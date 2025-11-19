@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block page_title %}
+<style>
+.carousel-title {
+    background: #deaf05;
+    color: #ffffff;
+    position: sticky;
+    height: 40px;
+    z-index: 1200;
+    padding: 11px 16px;
+    margin: 0 auto;
+    font-size: 25px;
+    display: flex;
+    justify-content: center;  /* centre horizontal */
+    align-items: center;      /* centre vertical */
+}
+
+</style>
+
+ {% if language != "fr" %}
+
+ 10 {{ items }}s of God
+{% else %}
+10 {{ items }}s de Dieu
+
+{% endif %}
+
+
+{% endblock %}
+
+{% block content %}
+<!-- Carousel plein écran -->
+<div class="carousel" id="carousel">
+  {% for img in itemdetail %}
+    <div class="carousel-item{% if forloop.first %} active{% endif %}">
+        {% if language != "fr" %}
+        
+          <img src="{{ img.image.url }}" alt="{{ img.libelle_deepl }}">
+        {% else %}
+          <img src="{{ img.image.url }}" alt="{{ img.libelle }}">
+        {% endif %}
+              
+    </div>
+  {% endfor %}
+  <!-- flèches manuelles -->
+  <button class="carousel-prev">&#10094;</button>
+  <button class="carousel-next">&#10095;</button>
+</div>
+
+{% if language != "fr" %}
+<h2 style="margin:8px 0 14px">{{items.description_deepl}} </h2>
+<div class="carousel-title">10 {{ items }}s of God</div>
+{% else %}
+<h2 style="margin:8px 0 14px">{{items.description}} </h2>
+<div class="carousel-title" >10 {{ items }}s de Dieu</div>
+{% endif %}
+
+
+<ul class="list" aria-live="polite">
+  {% for item in itemdetail %}
+    <li class="item">
+      <a class="thumb" href="#" title="Agrandir" onclick="return false;">
+        {% if item.icone.url %}
+          {% if language != "fr" %}
+             <img class="js-enlarge formimg" data-src="{{ item.icone.url }}" src="{{ item.icone.url }}" alt="{{ item.libelle_deepl }}" loading="lazy">
+          {% else %}
+             <img class="js-enlarge formimg" data-src="{{ item.icone.url }}" src="{{ item.icone.url }}" alt="{{ item.libelle }}" loading="lazy">
+          {% endif %}
+       
+        {% endif %}
+      </a>
+
+      <div class="content">
+        {% if language != "fr" %}
+          <p>
+            <a href="{% url 'messages_detail' item.id %}" style="color:inherit;text-decoration:none;"><strong style="font-size: 20px;">{{ item.theme_deepl }}</strong></a>
+          </p>
+        <p>
+          <a href="{% url 'messages_detail' item.id %}" style="color:{{ item.couleur }};text-decoration:none;">
+            {{ item.nombre_verset_deepl }}
+          </a>
+        </p>
+        <p> 
+          <!-- {% url 'messages_detail' item.id %} -->
+          <a href="{% url 'messages_detail' item.id %}" style="color:inherit;text-decoration:none;">
+            {{ item.description_deepl|truncatechars:160 }}
+          </a>
+        </p>
+        {% else %}
+        <p>
+            <a href="{% url 'messages_detail' item.id %}" style="color:inherit;text-decoration:none;"><strong style="font-size: 20px;">{{ item.theme }}</strong></a>
+          </p>
+        <p>
+          <a href="{% url 'messages_detail' item.id %}" style="color:{{ item.couleur }};text-decoration:none;">
+            {{ item.nombre_verset }}
+          </a>
+        </p>
+        <p> 
+          <!-- {% url 'messages_detail' item.id %} -->
+          <a href="{% url 'messages_detail' item.id %}" style="color:inherit;text-decoration:none;">
+            {{ item.description|truncatechars:160 }}
+          </a>
+        </p>
+         {% endif %}
+        <!-- <div class="meta">Publié le {{ item.date_creation|date:"d M Y" }}</div> -->
+      </div>
+    </li>
+  {% empty %}
+  
+    <li class="item"><p>Aucun message disponible.</p></li>
+    {% if  language != "fr"  %}
+      <li class="item"><p>No message available.</p></li>
+    {% endif %}
+
+  {% endfor %}
+</ul>
+{% endblock %}

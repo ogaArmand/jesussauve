@@ -1,0 +1,10 @@
+/* app/static/admin_custom.css */
+#header {
+    background-color: #4CAF50; /* couleur de ton choix */
+}
+#header h1 {
+    background-image: url('/static/img/logo.png');
+    background-repeat: no-repeat;
+    background-size: 50px 50px;
+    padding-left: 60px; /* pour laisser la place au logo */
+}

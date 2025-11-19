@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ contentitemdetail_instance.theme }} — Message{% endblock %}
+
+{% block header %}
+<div class="detail-header">
+    <a href="javascript:history.back()" class="back-btn">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 6l-6 6 6 6"/>
+        </svg>
+    </a>
+
+   
+        {% if language != "fr" %}
+          <p>{{ contentitemdetail_instance.theme_deepl }}</p>
+        {% else %}
+         <p>{{ contentitemdetail_instance.theme }}</p>
+        {% endif %}
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="verset-slider">
+  {% for s in slides %}
+    <section class="verset-slide" data-index="{{ forloop.counter0 }}">
+      <div class="verset-bg" style="background-image:url('{% static "images/cadre.jpg" %}');"></div>
+
+      <div class="verset-panel">
+        {# show share button always (data from slide) #}
+        <button class="share-btn" type="button"
+                data-title="{{ s.title|escapejs }}"
+                data-text="{{ s.lead|escapejs }}"
+                data-passage="{{ s.passage|escapejs }}"
+                data-ref="{{ s.reference|escapejs }}">
+          <!-- svg -->
+        </button>
+
+        {# number only if show_number True #}
+        {% if s.show_number %}
+          <div class="vp-number">-{{ s.number }}-</div>
+        {% endif %}
+
+        <header class="vp-header">
+          {% if s.title %}
+            <div class="vp-title">{{ s.title }}</div>
+          {% endif %}
+        </header>
+
+        <div class="vp-body">
+          <p class="vp-lead"><em>{{ s.lead }}</em></p>
+
+          {% if s.passage %}
+            <div class="vp-quote">
+              <p><strong style="color: brown;">«</strong>{{ s.passage }}<strong style="color: brown;">»</strong></p>
+              <small class="vp-ref">{{ s.reference }}</small>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="vp-actions">
+          <img src="{% static 'img/indicator.png' %}" alt="" class="vp-indicator">
+        </div>
+      </div>
+    </section>
+  {% endfor %}
+</div>
+
+  
+
+{% block footer %}{% endblock %}
+{% endblock %}
